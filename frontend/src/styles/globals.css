@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-dark-bg: #0a1428;
+  --color-dark-secondary: #2c1b47;
+  --color-cyan: #00d9ff;
+  --color-gold: #ffd700;
+  --color-lavender: #c77dff;
+  --color-success: #00ff41;
+  --color-warning: #ff6b35;
+  --color-danger: #f72585;
+  --color-text-light: #e0e0e0;
+  --color-text-dim: #a0a0a0;
+  --font-display: 'Poppins', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-body: 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-dark-bg);
+    color: var(--color-text-light);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  button {
+    min-height: 44px;
+  }
+
+  a {
+    color: var(--color-cyan);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f1f3d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-cyan);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00b8d9;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-cyan) #0f1f3d;
+}
+
+/* Leaflet container fix */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  background-color: #0a1428;
+  z-index: 1;
+}
+
+.leaflet-control-attribution {
+  background: rgba(10, 20, 40, 0.8) !important;
+  color: var(--color-text-dim) !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--color-cyan) !important;
+}
+
+/* Map marker */
+.map-marker-custom {
+  width: 16px;
+  height: 16px;
+  background: var(--color-cyan);
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.8);
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-cyan-glow text-dark-bg font-semibold py-3 px-6 rounded-lg transition-all duration-200 hover:brightness-110 active:scale-95;
+    min-height: 44px;
+  }
+
+  .btn-secondary {
+    @apply border border-cyan-glow text-cyan-glow font-semibold py-3 px-6 rounded-lg transition-all duration-200 hover:bg-cyan-glow hover:text-dark-bg active:scale-95;
+    min-height: 44px;
+  }
+
+  .card {
+    @apply bg-dark-secondary rounded-xl border border-cyan-glow/20 p-4;
+  }
+
+  .input-dark {
+    @apply bg-dark-bg border border-cyan-glow/30 text-text-light rounded-lg px-3 py-2 w-full focus:outline-none focus:border-cyan-glow transition-colors;
+    color: var(--color-text-light);
+  }
+}
+
+@media (max-width: 640px) {
+  .desktop-only {
+    display: none;
+  }
+}

@@ -1,0 +1,44 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.env
+.env.local
+
+# Database (dev only — don't commit prod DB)
+backend/starsight.db
+
+# Model binaries (large files)
+model/*.pkl
+model/*.pt
+model/*.pth
+model/*.h5
+model/*.joblib
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env
+
+# Data (large CSV)
+data/dataset/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Python cache
+data/__pycache__/
+notebooks/.ipynb_checkpoints/
